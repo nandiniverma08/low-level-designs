@@ -1,6 +1,7 @@
 package LibraryManagementSystem;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Book {
@@ -17,5 +18,36 @@ public class Book {
         this.title = title;
         this.author = author;
         this.publisher = publisher;
+    }
+
+    // Getters
+    public String getIsbn() {
+        return isbn;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public String getPublisher() {
+        return publisher;
+    }
+
+    public List<BookCopy> getCopies() {
+        return Collections.unmodifiableList(copies);
+    }
+
+    // Add a physical copy of this book
+    public void addCopy(BookCopy copy) {
+
+        if (copy == null) {
+            throw new IllegalArgumentException("Copy cannot be null");
+        }
+
+        copies.add(copy);
     }
 }
