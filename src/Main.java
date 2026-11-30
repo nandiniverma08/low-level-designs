@@ -14,6 +14,7 @@ import Factory.PaymentCreator;
 import Factory.UPIPaymentCreator;
 import FoodOrderingSystem.PaymentFactory;
 import FoodOrderingSystem.PaymentService;
+import LibraryManagementSystem.*;
 import Observer.Observer;
 import Observer.YouTubeChannel;
 import Observer.Subscriber;
@@ -204,6 +205,7 @@ Factory
 
         // Step 1: Create elevators
         // STEP 1: Create elevators
+        /*
         Elevator e1 = new Elevator(1, 2, 10);
         Elevator e2 = new Elevator(2, 7, 10);
         Elevator e3 = new Elevator(3, 9, 10);
@@ -282,6 +284,34 @@ Factory
 
             System.out.println("---------------------");
         }
+        */
+
+        /*Library Management */
+
+        // Create Library
+        Library library = new Library();
+
+        // Register Member
+        Member member = new Member("M101", "Nandini", "nandini@gmail.com");
+        library.getMemberService().registerMember(member);
+
+        // Add Book
+        Book book = new Book("ISBN101", "Clean Code", "Robert Martin", "Pearson");
+        library.getBookService().addBook(book);
+
+        // Add Physical Copy
+        BookCopy copy = new BookCopy("C101", book);
+        library.getBookService().addBookCopy("ISBN101", copy);
+
+        // Borrow Book
+        Loan loan = library.getLoanService().borrowBook(member, copy);
+
+        System.out.println("Book borrowed successfully!");
+        System.out.println("Member: " + member.getName());
+        System.out.println("Book: " + book.getTitle());
+        System.out.println("Loan ID: " + loan.getLoanId());
+        System.out.println("Due Date: " + loan.getDueDate());
+        System.out.println("Copy Status: " + copy.getStatus());
 
     }
 }
